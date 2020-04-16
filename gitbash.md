@@ -52,3 +52,5 @@ and run it as:
 ```bash
 /bin/bash get_shellshare.sh
 ``` 
+
+Thanks to Mike Renfro ([@mikerenfro](https://github.com/mikerenfro)) for knowing about busybox and all the patience to test it across the world :wink: 
