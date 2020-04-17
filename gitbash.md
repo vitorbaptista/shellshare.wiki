@@ -25,14 +25,19 @@ popd () {
 if [[ ! -x /usr/bin/script ]]; then
     mkdir busybox
     pushd busybox
-    curl -O http://repo.msys2.org/msys/x86_64/busybox-1.23.2-1-x86_64.pkg.tar.xz
+    curl -sO http://repo.msys2.org/msys/x86_64/busybox-1.23.2-1-x86_64.pkg.tar.xz
     tar Jxf busybox-1.23.2-1-x86_64.pkg.tar.xz
-    mv usr/bin/busybox.exe /usr/bin/busybox.exe
+    cp usr/bin/busybox.exe /usr/bin/ 2> /dev/null
     if [[ $? -gt 0 ]]; then
-        echo "You may need to install gitbash under your own user or run this as an administrator."
-        exit 1
+        # git may have been installed system-wide, and it's not writable unless run as administrator.
+	    mkdir -p ~/.bin
+	    cp usr/bin/busybox.exe ~/.bin/ 2> /dev/null
+	    ln -s ~/.bin/busybox.exe ~/.bin/script.exe
+	    echo 'export PATH="${HOME}/.bin/:${PATH}"' >> ~/.bash_profile
+        echo 'Please, close this shell and open a new one for the changes to take effect.'
+    else
+	      ln -s /usr/bin/busybox.exe /usr/bin/script.exe
     fi
-    ln -s /usr/bin/busybox.exe /usr/bin/script.exe
     popd
     rm -rf busybox
 fi
